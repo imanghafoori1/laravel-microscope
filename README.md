@@ -1,25 +1,13 @@
-<h2 align="center">
-     Find Bugs Before They Bite
-</h2>
-
+<h2 align="center">Find Bugs Before They Bite</h2>
 
 <p align="center">
-    <img width="300px" src="https://user-images.githubusercontent.com/6961695/78522127-920e9e80-77e1-11ea-869a-05a29466e6b0.png" alt="microscope_header"></img>
+    <img width="300px" src="https://user-images.githubusercontent.com/6961695/78522127-920e9e80-77e1-11ea-869a-05a29466e6b0.png" alt="microscope_header">
 </p>
 
-<h4 align="center">
-Built with :heart: for lazy Laravel developers ;)
-</h4>
+<h4 align="center">Built with ❤️ for lazy Laravel developers ;)</h4>
 
-<h3 align="center">
-Why repeat the old errors, if there are so many new errors to commit?
-</h3>
-<h3 align="center">
-(Bertrand Russel)
-</h3>
-<h5 align="center">
-Give your eyes a rest, we will detect and fix them for you.
-</h5>
+<h3 align="center">Check the vibe-coded project to make sure it passes health checks.</h3>
+<h3 align="center">AI hallucinations are never going to end.</h3>
 
 ![Packagist Stars](https://img.shields.io/packagist/stars/imanghafoori/laravel-microscope)
 [![Required Laravel Version][ico-laravel]][link-packagist]
@@ -31,230 +19,208 @@ Give your eyes a rest, we will detect and fix them for you.
 [![Coverage Status](https://coveralls.io/repos/github/imanghafoori1/laravel-microscope/badge.svg?branch=master)](https://coveralls.io/github/imanghafoori1/laravel-microscope?branch=master)
 [![Test Package with Laravel 12](https://github.com/imanghafoori1/laravel-microscope/actions/workflows/app_test.yml/badge.svg)](https://github.com/imanghafoori1/laravel-microscope/actions/workflows/app_test.yml)
 
-<!--
-<p align="center">
-<a href="https://packagist.org/packages/imanghafoori/laravel-microscope" rel="nofollow"><img src="https://camo.githubusercontent.com/8d75e05f4b67de65b51e10772b054f506aa8cfab/68747470733a2f2f696d672e736869656c64732e696f2f7061636b61676973742f762f696d616e676861666f6f72692f6c61726176656c2d6d6963726f73636f70652e7376673f7374796c653d666c61742d737175617265" alt="Latest Version on Packagist" data-canonical-src="https://img.shields.io/packagist/v/imanghafoori/laravel-microscope.svg?style=round-square" style="max-width:100%;"></a>
-<a href="https://scrutinizer-ci.com/g/imanghafoori1/laravel-microscope" rel="nofollow"><img src="https://camo.githubusercontent.com/ee6d1b9eee22268201b7e253867c6bb64838651e/68747470733a2f2f696d672e736869656c64732e696f2f7363727574696e697a65722f672f696d616e676861666f6f7269312f6c61726176656c2d6d6963726f73636f70652e7376673f7374796c653d666c61742d737175617265" alt="Quality Score" data-canonical-src="https://img.shields.io/scrutinizer/g/imanghafoori1/laravel-microscope.svg?style=round-square" style="max-width:100%;"></a>
-<a href="https://packagist.org/packages/imanghafoori/laravel-microscope" rel="nofollow"><img src="https://camo.githubusercontent.com/5441e915afbdb81de92b808965f294b0c7d18c52/68747470733a2f2f706f7365722e707567782e6f72672f696d616e676861666f6f72692f6c61726176656c2d6d6963726f73636f70652f642f6461696c79" alt="Daily Downloads" data-canonical-src="https://poser.pugx.org/imanghafoori/laravel-microscope/d/daily" style="max-width:100%;"></a>
-<a href="https://packagist.org/packages/imanghafoori/laravel-microscope" rel="nofollow"><img src="https://camo.githubusercontent.com/7f10826df8cf3fb52525fd2494554c0e587b8bb7/68747470733a2f2f696d672e736869656c64732e696f2f7061636b61676973742f64742f696d616e676861666f6f72692f6c61726176656c2d6d6963726f73636f70652e7376673f7374796c653d666c61742d737175617265" alt="Total Downloads" data-canonical-src="https://img.shields.io/packagist/dt/imanghafoori/laravel-microscope.svg?style=round-square" style="max-width:100%;"></a>
-<a href="/imanghafoori1/laravel-microscope/blob/master/LICENSE.md"><img src="https://camo.githubusercontent.com/d885b3999bb863974fb67118174bb0402d089a89/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e73652d4d49542d626c75652e7376673f7374796c653d726f756e642d737175617265" alt="Software License" data-canonical-src="https://img.shields.io/badge/license-MIT-blue.svg?style=round-square" style="max-width:100%;"></a></p>
--->
+## Table of Contents
 
-
-- Table Of Contents
-    - [Key Things To Know](#key-things-to-know)
-    - [Installation](#installation)
-    - [Usage](#usage)
-        - [Useful Commands](#useful-commands)
-        - [Fewer Use Commands](#less-use-commands)
-    - [What The Commands Do?](#what-the-commands-do)
-
-      <details>
-
-        <summary>show commands</summary>
-
-        1. [`php artisan search_replace`](#search_replace)
-            - [Defining Patterns](#defining-patterns)
-            - [Placeholders](#placeholders)
-            - [Mutator](#mutator)
-            - [Filters](#filters)
-            - [Capturing Php "statements"](#capturing-php-statements)
-            - [Capturing Global Function Calls](#capturing-global)
-            - [Repeating Patterns](#repeating-patterns)
-
-        1. [`php artisan check:early_returns`](#early_returns)
-        1. [`php artisan check:psr4`](#psr4)
-        1. [`php artisan check:imports`](#imports)
-        1. [`php artisan check:bad_practices`](#bad_practices)
-        1. [`php artisan check:routes`](#routes)
-        1. [`php artisan check:compact`](#compact)
-        1. [`php artisan check:blade_queries`](#blade_queries)
-        1. [`php artisan check:extract_blades`](#extract_blades)
-        1. [`php artisan check:action_comments`](#action_comments)
-        1. [`php artisan check:views`](#views)
-        1. [`php artisan check:gates`](#gates)
-        1. [`php artisan check:aliases`](#aliases)
-        1. [`php artisan check:dead_controllers`](#dead_controllers)
-        1. [`php artisan check:generic_docblocks`](#generic_docblocks)
-        1. [`php artisan check:migrations`](#migrations)
-        1. [`php artisan check:empty_comment`](#empty_comment)
-        1. [`php artisan enforce:helper_functions`](#helper_functions)
-        1. [`php artisan check:extra_fqcn`](#fqcn)
-        1. [`php artisan list:models`](#models)
-        1. [`php artisan check:extra_imports`](#extra_imports)
-        1. [`php artisan enforce:imports`](#enforce_imports)
-        1. [`php artisan check:abort_if`](#check_abort_if)
-     </details>
-
-    - [Credits](#credits)
-    - [License](#license)
-    - [Contributing](#contributing)
-    - [More From The Author](#more-from-author)
-    - [Contributors](#contributors)
+- [Key Things To Know](#key-things-to-know)
+- [Installation](#installation)
+- [Usage](#usage)
+    - [Useful Commands](#useful-commands)
+    - [Less Used Commands](#less-used-commands)
+- [What The Commands Do](#what-the-commands-do)
+    - [`search_replace`](#search_replace)
+    - [`check:early_returns`](#early_returns)
+    - [`check:psr4`](#psr4)
+    - [`check:imports`](#imports)
+    - [`check:bad_practices`](#bad_practices)
+    - [`check:routes`](#routes)
+    - [`check:compact`](#compact)
+    - [`check:blade_queries`](#blade_queries)
+    - [`check:extract_blades`](#extract_blades)
+    - [`check:action_comments`](#action_comments)
+    - [`check:views`](#views)
+    - [`check:gates`](#gates)
+    - [`check:aliases`](#aliases)
+    - [`check:dead_controllers`](#dead_controllers)
+    - [`check:generic_docblocks`](#generic_docblocks)
+    - [`check:abort_if`](#check_abort_if)
+    - [`check:dynamic_where`](#dynamic_where)
+    - [`check:extra_fqcn`](#extra_fqcn)
+    - [`check:extra_imports`](#extra_imports)
+    - [`enforce:imports`](#enforce_imports)
+    - [`enforce:helper_functions`](#helper_functions)
+    - [`enforce:query`](#enforce_query)
+    - [`list:models`](#models)
+- [Credits](#credits)
+- [License](#license)
+- [Contributing](#contributing)
+- [More From The Author](#more-from-author)
+- [Contributors](#contributors)
 
 <a name="key-things-to-know"></a>
-## Key things to know:
+## Key Things To Know
 
-- It is created to be **smarter than phpstorm** and other IDEs in finding errors.
-- It is created to **understand laravel run-time** and magic.
-- It does **not show you stupid false errors**, all the reported cases are really errors.
-- Even If you have written a lot of tests for your app, **you may still need this**.
-- **It can refactor your code**, by applying `early returns` automatically.
-- It is written from scratch to yield the **maximum performance** possible.
+- It is created to be **smarter than PhpStorm** and other IDEs in finding errors.
+- It is created to **understand Laravel runtime** and magic.
+- It does **not show you stupid false errors** — every reported case is really an error.
+- Even if you have written a lot of tests for your app, **you may still need this**.
+- **It can refactor your code**, by applying early returns automatically.
+- It is written from scratch to yield the **maximum possible performance**.
 
-### :film_strip: Video tutorial [here](https://youtu.be/aEkiE30wNKk)
+### ⭐ Your Stars Make Us Do More
 
-### :star: Your Stars Make Us Do More
->If you found this package useful, and you want to encourage the maintainer to work on it, just press the star button to declare your willingness.
+> If you found this package useful and you want to encourage the maintainer to work on it, just press the star button to declare your willingness.
 
-<a href="https://github.com/imanghafoori1/microscope/stargazers">Stargazers</a>
+[Stargazers](https://github.com/imanghafoori1/microscope/stargazers)
 
 <a name="installation"></a>
-## <g-emoji class="g-emoji" alias="arrow_down" fallback-src="https://github.githubassets.com/images/icons/emoji/unicode/2b07.png">⬇️</g-emoji> Installation
+## ⬇️ Installation
 
-You can **install** the package via Composer:
+Install the package via Composer:
 
 ```bash
 composer require imanghafoori/laravel-microscope --dev
 ```
 
-You may also **publish** config file:
-```
+Optionally publish the config file:
+
+```bash
 php artisan vendor:publish --provider="Imanghafoori\LaravelMicroscope\LaravelMicroscopeServiceProvider"
 ```
 
 <a name="usage"></a>
-## <g-emoji class="g-emoji" alias="gem" fallback-src="https://github.githubassets.com/images/icons/emoji/unicode/1f48e.png">💎</g-emoji> Usage:
+## 💎 Usage
 
-### Useful Commands:
+### Useful Commands
 
+> You can run 👇
 
->You can run :point_down:
-
-|#|Artisan Command|
+| # | Artisan Command |
 |---|---|
-|1|`php artisan search_replace`|
-|2|`php artisan check:early_returns`|
-|3|`php artisan check:all`|
+| 1 | `php artisan search_replace` |
+| 2 | `php artisan check:early_returns` |
+| 3 | `php artisan check:all` |
 
+<a name="less-used-commands"></a>
+### Less Used Commands
 
-<a name="less-use-commands"></a>
-### Less Used Commands:
-
-| #  | Artisan Command                            |
-|----|--------------------------------------------|
-| 1  | `php artisan check:views`                  |
-| 2  | `php artisan check:routes`                 |
-| 3  | `php artisan check:psr4 {-s\|--nofix} `    |
-| 4  | `php artisan check:imports {-s\|--nofix}`  |
-| 5  | `php artisan check:stringy_classes`        |
-| 6  | `php artisan check:dd`                     |
-| 7  | `php artisan check:bad_practices`          |
-| 8  | `php artisan check:compact`                |
-| 9  | `php artisan check:blade_queries`          |
-| 10 | `php artisan check:action_comments`        |
-| 11 | `php artisan check:extract_blades`         |
-| 12 | `php artisan check:abort_if`               |
-| 13 | `php artisan list:models`                  |
-| 14 | `php artisan check:endif`                  |
-| 16 | `php artisan check:gates`                  |
-| 17 | `php artisan check:dynamic_where`          |
-| 18 | `php artisan check:aliases`                |
-| 19 | `php artisan check:dead_controllers`       |
-| 20 | `php artisan check:generic_docblocks`      |
-| 21 | `php artisan enforce:helper_functions`     |
-| 22 | `php artisan enforce:imports`              |
-| 23 | `php artisan check:fqcn`                   |
+| # | Artisan Command |
+|---|---|
+| 1 | `php artisan check:views` |
+| 2 | `php artisan check:routes` |
+| 3 | `php artisan check:psr4 {-s\|--nofix}` |
+| 4 | `php artisan check:imports {-s\|--nofix}` |
+| 5 | `php artisan check:stringy_classes` |
+| 6 | `php artisan check:dd` |
+| 7 | `php artisan check:bad_practices` |
+| 8 | `php artisan check:compact` |
+| 9 | `php artisan check:blade_queries` |
+| 10 | `php artisan check:action_comments` |
+| 11 | `php artisan check:extract_blades` |
+| 12 | `php artisan check:abort_if` |
+| 13 | `php artisan list:models` |
+| 14 | `php artisan check:endif` |
+| 15 | `php artisan check:gates` |
+| 16 | `php artisan check:dynamic_where` |
+| 17 | `php artisan check:aliases` |
+| 18 | `php artisan check:dead_controllers` |
+| 19 | `php artisan check:generic_docblocks` |
+| 20 | `php artisan enforce:helper_functions` |
+| 21 | `php artisan enforce:imports` |
+| 22 | `php artisan check:fqcn` |
 
 <a name="what-the-commands-do"></a>
-## <g-emoji class="g-emoji" alias="book" fallback-src="https://github.githubassets.com/images/icons/emoji/unicode/1f4d6.png">📖</g-emoji> What do the Commands do?
+## 📖 What Do The Commands Do?
 
-Let's start with the:
+Let's start with:
 
 <a name="search_replace"></a>
-### `php artisan search_replace {--name=pattern_name} {--tag=some_tag} {--file=partial_file_name} {--folder=partial_folder_name} {--except-folder=} {--except-file=}`
+### `php artisan search_replace`
 
-This is a smart and very powerful search/replace functionality that can be a real "time saver" for you.
+```bash
+php artisan search_replace
+    {--name=pattern_name}
+    {--tag=some_tag}
+    {--file=partial_file_name}
+    {--folder=partial_folder_name}
+    {--except-folder=}
+    {--except-file=}
+```
 
-<a name="defining-patterns" ></a>
-#### :one:		Defining patterns:
+A smart and very powerful search/replace functionality that can be a real **time saver**.
 
-> If you run the command `artisan search_replace` for the first time, it will create a `search_replace.php` file in the project's root.
-> Then, you can define your patterns within that file.
+<a name="defining-patterns"></a>
+#### 1️⃣ Defining Patterns
 
+> If you run `php artisan search_replace` for the first time, it will create a `search_replace.php` file in the project's root. Then you can define your patterns within that file.
 
-**Examples:**
-
-Let's define a pattern to replace the `optional()` global helper with the `?->` PHP 8 null-safe operator:
+**Example:** replace the `optional()` global helper with the PHP 8 `?->` null-safe operator.
 
 ```php
 return [
     'optional_to_nullsafe' => [
-        'search' => '"<global_func_call:optional>"("<in_between>")->',
+        'search'  => '"<global_func_call:optional>"("<in_between>")->',
         'replace' => '"<2>"?->',
         // 'tag' => 'php8,refactor',
-        // 'predicate' => function($matches, $tokens) {...},
-        // 'mutator' => function($matches) {...},
+        // 'predicate' => function ($matches, $tokens) {...},
+        // 'mutator' => function ($matches) {...},
         // 'post_replace' => [...],
         // 'avoid_result_in' => [...],
         // 'avoid_syntax_errors' => false,
         // 'filters' => [...],
-    ]
+    ],
 ];
 ```
-- Here, the key `optional_to_nullsafe` is the "unique name" of your pattern. (You can target your pattern by running ```php artisan search_replace --name=optional_to_nullsafe```)
-- The search pattern has a `"<in_between>"` placeholder which captures everything in between the pair of parentheses.
-- In the `replace` block, we substitute what we have captured by the first placeholder with the `"<1>"`.
-  If we have more placeholders, we could have had `"<2>"` etc.
-- In the tag block, we can mention some tags as an array of strings or a string separated by commas
-  and target them by `--tag` flag: ```php artisan search_replace --tag=php8```
 
-<a name="placeholders" ></a>
-:two: **Placeholders:**
+- The key `optional_to_nullsafe` is the **unique name** of your pattern. Target it with:
+  ```bash
+  php artisan search_replace --name=optional_to_nullsafe
+  ```
+- `<in_between>` captures everything between a pair of parentheses.
+- In `replace`, `<1>` substitutes the first placeholder, `<2>` the second, and so on.
+- `tag` can be a string (comma-separated) or an array. Target it with:
+  ```bash
+  php artisan search_replace --tag=php8
+  ```
 
-Here is a comprehensive list of placeholders you can use:
+<a name="placeholders"></a>
+#### 2️⃣ Placeholders
 
-|#|Placeholders|Description|
+| # | Placeholder | Description |
 |---|---|---|
-|1|`<var>` or `<variable>`|for variables like: `$user`|
-|2|`<str>` or `<string>`|for hard coded strings: `'hello'` or "hello"|
-|3|`<class_ref>`|for class references:  `\App\User::where(...` , `User::where`|
-|4|`<full_class_ref>`|only for full references:  `\App\User::`|
-|5|`<until>`|to capture all the code until you reach a certain character.|
-|6|`<comment>`|for comments (it does not capture doc-blocks beginning with: /** )|
-|7|`<doc_block>`|for php doc-blocks|
-|8|`<statement>`|to capture a whole php statement.|
-|9|`<name:nam1,nam2>` or `<name>`|for method or function names. `->where` or `::where`|
-|10|`<white_space>`|for whitespace blocks|
-|11|`<bool>` or `<boolean>`|for true or false (acts case-insensitive)|
-|12|`<number>`|for numeric values|
-|13|`<cast>`|for type-casts like: `(array) $a;`|
-|14|`<int>` or `"<integer>"`|for integer values|
-|15|`<visibility>`|for public, protected, private|
-|16|`<float>`|for floating point number|
-|17|`"<global_func_call:func1,func2>"`|to detect global function calls|
-|18|`<in_between>`|to capture code within a pair of  `{...}` or `(...)` or `[...]`|
-|19|`<any>`|captures any token.|
+| 1 | `<var>` or `<variable>` | Variables like `$user` |
+| 2 | `<str>` or `<string>` | Hard-coded strings: `'hello'` or `"hello"` |
+| 3 | `<class_ref>` | Class references: `\App\User::where(...)`, `User::where` |
+| 4 | `<full_class_ref>` | Full references only: `\App\User::` |
+| 5 | `<until>` | Capture all code until a certain character |
+| 6 | `<comment>` | Comments (does not capture doc-blocks beginning with `/**`) |
+| 7 | `<doc_block>` | PHP doc-blocks |
+| 8 | `<statement>` | A whole PHP statement |
+| 9 | `<name:nam1,nam2>` or `<name>` | Method or function names: `->where` or `::where` |
+| 10 | `<white_space>` | Whitespace blocks |
+| 11 | `<bool>` or `<boolean>` | `true` or `false` (case-insensitive) |
+| 12 | `<number>` | Numeric values |
+| 13 | `<cast>` | Type-casts like `(array) $a;` |
+| 14 | `<int>` or `<integer>` | Integer values |
+| 15 | `<visibility>` | `public`, `protected`, `private` |
+| 16 | `<float>` | Floating-point numbers |
+| 17 | `"<global_func_call:func1,func2>"` | Detect global function calls |
+| 18 | `<in_between>` | Capture code within a pair of `{...}`, `(...)`, or `[...]` |
+| 19 | `<any>` | Capture any token |
 
-> You can also define your own keywords if needed!
->
->You just define a class for your new keyword and append the classpath to the end of the `Finder::$keywords[] = MyKeyword::class` property.
-> Just like the default keywords.
+> You can also define your own keywords. Create a class for your keyword and append its classpath to `Finder::$keywords[] = MyKeyword::class`, just like the defaults.
 
-**Example:**
+**Example 1:** find only comments containing the word `todo:`.
 
-:one:  Let's say you want to find only the "comments" that contain the word "todo:" in them.
 ```php
- 'todo_comments' => [
-        'search' => '<comment>',
-        'predicate' => function($matches) {    //   <====  here we check comment has "todo:"
-            $comment = $matches[0]; // first placeholder value
-            $content = $comment[1]; // get its content
-            
-            return Str::contains($content, 'todo:') ? true : false;
-        },
-]
+'todo_comments' => [
+    'search' => '<comment>',
+    'predicate' => function ($matches) {
+        $comment = $matches[0];    // first placeholder value
+        $content = $comment[1];    // its content
 
+        return Str::contains($content, 'todo:') ? true : false;
+    },
+],
 ```
 
 _Note_ If you do not mention the `'replace'` key, it only searches and reports them to you.
@@ -284,132 +250,123 @@ _Note_ If you do not mention the `'replace'` key, it only searches and reports t
 Converts: ``` // todo: refactor code```
 Into: ``` // refactor code```
 
-<a name="mutator" ></a>
-:three: **Mutator:**
-In mutators, you are free to manipulate the `$matched` values as much as you need to before replacing them in the results.
-You can also mention a static method instead of a function, like this: `[MyClass::class, 'myStaticMethod']`
+<a name="mutator"></a>
+#### 3️⃣ Mutator
 
+In mutators, you are free to manipulate the `$matched` values as much as you need before they get replaced. You can also use a static method instead of a closure: `[MyClass::class, 'myStaticMethod']`.
 
-:three: Let's say you want to put the optional comma for the Let's elements in the arrays if they are missing.
+**Example:** enforce an optional trailing comma in arrays.
+
 ```php
-    'enforce_optional_comma' => [
-        'search' => '<white_space>?]',
-        'replace' => ',"<1>"]',
-        'avoid_syntax_errors' => true,
-        'avoid_result_in' => [
-           ',,]',
-           '[,]',
-           '<var>[,]'
-       ],
-    ]
-```
-In this case, our pattern is not very accurate and in some cases, it may result in syntax errors.
-Because of  that, we turn on the PHP syntax validator to check the result, but that costs us a performance penalty!!!
-To exclude the usage of PHP, to validate the results we have mentioned the `avoid_result_in` so that if they happen in the result, it skips.
-
-- **Note**: The `?` in the "<white_space>?" notes this is an `optional` placeholder.
-
-If you are curious to see a better pattern that does not need any syntax checking, try this:
-
-```
 'enforce_optional_comma' => [
-       'search' => '<1:any><2:white_space>?[<3:until_match>]',
-       'replace' => '<1><2>[<3>,]',
-       'avoid_result_in' => [
-           ',,]',
-           '[,]'
-       ],
-       'predicate' => function ($matches) {
-           $type = $matches['values'][0][0];
-
-           return $type !== T_VARIABLE && $type !== ']';
-       },
-       'post_replace' => [
-           '<1:white_space>,]' => ',<1>]'
-       ]
+    'search' => '<white_space>?]',
+    'replace' => ',"<1>"]',
+    'avoid_syntax_errors' => true,
+    'avoid_result_in' => [
+        ',,]',
+        '[,]',
+        '<var>[,]',
+    ],
 ],
-
 ```
-This is more complex but works much faster. (since it does not need the php syntax validator)
 
-- Here `'post_replace'` is a pattern that is applied only and only on the resulting code to refine it, and NOT on the entire file.
+This pattern isn't perfectly accurate, so we enable the PHP syntax validator (a performance cost) and list `avoid_result_in` strings so the validator is skipped when those appear in the result.
 
-- You can optionally comment your placeholders (as above `<1:any>`) with numbers so that you know which one corresponds to which when replaced.
+> The `?` in `<white_space>?` marks the placeholder as optional.
 
-<a name="filters" ></a>
-:four: **Filters:**
+A faster, syntax-check-free alternative:
 
-Currently, the microscope offers only two built-in filters: `is_sub_class_of` and `in_array`
-
-Can you guess what the heck this pattern is doing?!
 ```php
- 'mention_query' => [
-      'search' => '<1:class_ref>::<2:name>'
-      'replace' => '<1>::query()-><2>',
-      'filters' => [
-          1 => [
-              'is_sub_class_of' => \Illuminate\Database\Eloquent\Model::class
-          ],
-          2 => [
-              'in_array' => 'where,count,find,findOrFail,findOrNew'
-          ]
-      ]
-  ]
+'enforce_optional_comma' => [
+    'search'  => '<1:any><2:white_space>?[<3:until_match>]',
+    'replace' => '<1><2>[<3>,]',
+    'avoid_result_in' => [
+        ',,]',
+        '[,]',
+    ],
+    'predicate' => function ($matches) {
+        $type = $matches['values'][0][0];
+        return $type !== T_VARIABLE && $type !== ']';
+    },
+    'post_replace' => [
+        '<1:white_space>,]' => ',<1>]',
+    ],
+],
 ```
 
+- `post_replace` is applied **only** to the resulting code — not the whole file.
+- You can annotate placeholders with numbers (`<1:any>`) to know which one maps to which.
 
-It converts these:
+<a name="filters"></a>
+#### 4️⃣ Filters
+
+Two built-in filters: `is_sub_class_of` and `in_array`.
+
+```php
+'mention_query' => [
+    'search'  => '<1:class_ref>::<2:name>',
+    'replace' => '<1>::query()-><2>',
+    'filters' => [
+        1 => [
+            'is_sub_class_of' => \Illuminate\Database\Eloquent\Model::class,
+        ],
+        2 => [
+            'in_array' => 'where,count,find,findOrFail,findOrNew',
+        ],
+    ],
+],
+```
+
+Converts:
+
 ```php
 User::where(...)->get();
 
 \App\Models\User::find(...);
 ```
 
-Into these:
+into:
+
 ```php
 User::query()->where(...)->get();
 
 \App\Models\User::query()->find(...);
 ```
 
-- The filters here ensure that the captured class reference is a Laravel Model and the method name is one of the names mentioned in the list.
+Filters ensure the captured class is an Eloquent model and the method name is in the list, so it leaves alone:
 
-So it does not tamper with something like this:
 ```php
-User::all();            // The `all` method can not be preceded by `query`
-
-UserRepo::where(...);   /// UserRepo is not a model
+User::all();          // `all` cannot be preceded by `query`
+UserRepo::where(...); // UserRepo is not a model
 ```
 
-- This is something that you can never do by regex.
+This is something you can never do with regex alone.
 
-<a name="capturing-php-statements" ></a>
-:five: **Capturing php "statements":**
+<a name="capturing-php-statements"></a>
+#### 5️⃣ Capturing PHP Statements
 
-Let's say we want to opt into PHP v7.4 arrow functions:
+Opt into PHP 7.4 arrow functions:
 
 ```php
 'fn' => [
-    'search' => 'function (<in_between>)<until>{ return <statement>; }',
+    'search'  => 'function (<in_between>)<until>{ return <statement>; }',
     'replace' => 'fn (<1>) => <3>',
-    'tags' => 'php74,refactor',
-]
-
+    'tags'    => 'php74,refactor',
+],
 ```
 
-In this example, we have mentioned one single "statement" in the body of the function.
-So if it encounters a function with two or more statements, it will ignore that.
+Because we specified exactly one `<statement>` in the body, only single-statement closures are captured:
 
 ```php
 $closure = function ($a) use ($b) {
     return $a + $b;
 };
-
-// will become:
-$closure = fn ($a) => $a + $hello;
+// becomes:
+$closure = fn ($a) => $a + $b;
 ```
 
-But this is not captured:
+Multi-statement closures are ignored:
+
 ```php
 $closure = function ($a) {
     $a++;
@@ -417,9 +374,10 @@ $closure = function ($a) {
 };
 ```
 
-:six: **Difference between `<statement>` and `<until>;`**
+<a name="difference-statement-until"></a>
+#### 6️⃣ `<statement>` vs `<until>;`
 
-They seem to be very similar but there is an important case in which you can not use `<until>;` to cover it properly!
+They look similar, but there is an important case where `<until>;` fails:
 
 ```php
 $first = $a + $b;
@@ -431,33 +389,35 @@ $second = function ($a) {
 };
 ```
 
-If we define our pattern like this:
+With:
 
 ```php
-return [
-    'pattern_name' => [
-        'search' => '<var> = <until>;',   
-    ]
-];
+'pattern_name' => [
+    'search' => '<var> = <until>;',
+],
 ```
-For `$c = $a + $b;` they act the same way, but for the second one `"<until>";` will not capture the whole closure and will stop as soon as it reaches `$a++;` and that is a problem.
 
-But if you define your pattern as: `'<var> = <statement>'` it would be smart enough to capture the correct semicolon at the end of the closure definition and the whole close would be captured.
+- For `$c = $a + $b;` both behave the same.
+- For the second one, `<until>;` stops at `$a++;` — a problem.
 
-<a name="capturing-global" ></a>
-:seven: **Capturing global function calls:**
+Using `<var> = <statement>` is smart enough to capture the correct terminating semicolon of the closure definition.
 
-Let's say you want to eliminate all the `dd(...)` or `dump(...)` before pushing to production.
+<a name="capturing-global"></a>
+#### 7️⃣ Capturing Global Function Calls
+
+Remove `dd(...)` / `dump(...)` before pushing to production:
+
 ```php
 return [
     'remove_dd' => [
-        'search' =>  "'<global_func_call:dd,dump>'('<in_between>');", 
-        'replace' => ''
-    ]
+        'search'  => "'<global_func_call:dd,dump>'('<in_between>');",
+        'replace' => '',
+    ],
 ];
 ```
 
-This will NOT capture cases like below:
+This will **not** match:
+
 ```php
 $this->  dd('hello');          // is technically a method call
 User::   dd('I am static');    // is technically a static method call
@@ -482,21 +442,23 @@ dump(1);
 <a name="repeating-patterns" ></a>
 :eight: **Repeating patterns:**
 
-Let's say we want to refactor:
+Refactor:
+
 ```php
-User:where('name', 'John')->where('family', 'Dou')->where('age', 20)->get();
+User::where('name', 'John')->where('family', 'Dou')->where('age', 20)->get();
 ```
 
 into:
+
 ```php
-User:where([
-    'name' => 'John',
+User::where([
+    'name'   => 'John',
     'family' => 'Dou',
-    'age'=> 20,
+    'age'    => 20,
 ])->get();
 ```
 
-Ok, how would the pattern look like then?!
+Pattern:
 
 ```php
 "group_wheres" => [
@@ -514,19 +476,12 @@ Ok, how would the pattern look like then?!
    ]
 ```
 
-Nice yeah??!
-
->Possibilities are endless and the sky is the limit...
-
-
-
+Nice, right? Possibilities are endless — the sky is the limit.
 
 <a name="early_returns"></a>
 ### `php artisan check:early_returns`
 
-
-This will scan all your Psr-4 loaded classes and flattens your functions and loops by applying the early return rule.
-For example:
+Scans all your PSR-4 loaded classes and flattens functions and loops by applying the early-return rule.
 
 ```php
 <?php
@@ -534,24 +489,14 @@ For example:
 foreach ($products as $product) {
     if ($someCond) {
         // A lot of code 1
-        // A lot of code 1
-        // A lot of code 1
-        // A lot of code 1
-        // A lot of code 1
         if ($someOtherCond) {
             // A lot more code 2
-            // A lot more code 2
-            // A lot more code 2
-            // A lot more code 2 
-            // A lot more code 2
-            //
-        } // <--- closes second if
-    } // <--- closes first if
+        }
+    }
 }
-
 ```
 
-Will be discovered and converted into:
+becomes:
 
 ```php
 <?php
@@ -560,27 +505,18 @@ foreach ($products as $product) {
     if (! $someCond) {
         continue;
     }
-    
-    // A lot of code 1
-    // A lot of code 1
-    // A lot of code 1
-    // A lot of code 1
+
     // A lot of code 1
 
     if (! $someOtherCond) {
         continue;
     }
- 
-    // A lot more code 2
-    // A lot more code 2
-    // A lot more code 2
-    // A lot more code 2 
+
     // A lot more code 2
 }
-
 ```
 
-The same thing will apply for functions and methods, but with `return`
+The same applies to functions and methods, but with `return`. Nested `if`s get merged:
 
 ```php
 <?php
@@ -596,103 +532,104 @@ if ($cond1) {
 if ($cond1 && $cond2) { 
     ...  
 }
-
 ```
 
-- It also supports the ruby-like if():-/endif; syntax;
-
-```php
-<?php
-
-if ($var1 > 1):
-    if ($var2 > 2):
-        echo 'Hey Man';
-    endif;
-endif;
-
-// Or if you avoid putting curly braces...
-if ($var1 > 1)
-    if ($var2 > 2)
-        echo 'Hey Man';
-
-```
-
-**Although this type of refactoring is safe and is guaranteed to do the same thing as before, be careful to commit everything before trying this feature, in case of a weird bug or something.**
-
+It also supports the Ruby-like `if(): ... endif;` syntax and brace-less bodies.
 
 <a name="psr4"></a>
-### `php artisan check:psr4 {--folder=}`
+### `php artisan check:psr4`
 
-- It checks for all the psr4 autoload defined in the composer.json file and goes through all the classes to have the right namespace, according to PSR-4 standard.
-- It automatically corrects namespaces (according to PSR-4 rules)
-- It also checks for references to the old namespace with the system and replaces them with the new one.
+Checks (and optionally fixes) namespace declarations in your project to ensure they comply with [PSR-4](https://www.php-fig.org/psr/psr-4/) autoloading standards. The command scans your classes, compares each declared namespace against the expected namespace derived from its file path and `composer.json` autoload configuration, and can automatically correct mismatches — including references to renamed classes elsewhere in your codebase.
 
+```bash
+php artisan check:psr4 [options]
+```
+
+#### Options
+
+| Option | Shortcut | Description |
+|---|---|---|
+| `--detailed` | `-d` | Show the classes being checked while the command runs. |
+| `--force` | `-f` | Fix namespaces without asking for confirmation. |
+| `--nofix` | `-s` | Skip fixing namespaces and only report them. |
+| `--force-ref-fix` | `-o` | Fix references to renamed classes without asking for confirmation. |
+| `--no-ref-fix` | `-r` | Skip searching for and fixing references to renamed classes. |
+| `--watch` | `-w` | Re-run the command every 8 seconds (useful during development). |
+| `--folder=` | | Filter the check to files in folders whose path contains the given partial name. |
+
+#### Examples
+
+```bash
+# Basic interactive check
+php artisan check:psr4
+
+# Report only, never modify files
+php artisan check:psr4 --nofix
+
+# Fix namespaces automatically
+php artisan check:psr4 --force
+
+# Fully unattended fix (e.g., CI)
+php artisan check:psr4 --force --force-ref-fix
+
+# Limit to a folder
+php artisan check:psr4 --folder=app/Models
+
+```
 
 <a name="imports"></a>
+### `php artisan check:imports`
 
-### `php artisan check:imports {--file=} {--folder=} {--except-folder=} {--except-file=}`
+```bash
+php artisan check:imports {--file=} {--folder=} {--except-folder=} {--except-file=}
+```
 
-
-- It checks all the imports (`use` statements) to be valid and reports invalid ones.
-- It autocorrects some references, no ambiguity is around the class name.
-- It can understand the laravel aliased classes so `use Request;` would be valid.
-
+- Checks all imports (`use` statements) and reports invalid ones.
+- Auto-corrects references when there is no ambiguity around the class name.
+- Understands Laravel aliased classes, so `use Request;` is valid.
 
 <a name="bad_practices"></a>
-
 ### `php artisan check:bad_practices`
 
-
-- It detects bad practices like `env()` calls outside the config files.
+Detects bad practices — e.g., `env()` calls outside config files.
 
 <a name="routes"></a>
-
 ### `php artisan check:routes`
 
-
-- It checks that your routes refer to valid controller classes and methods.
-- It checks all the controller methods to have valid type-hints.
-- It scans for `route()`, `redirect()->route()`, `\Redirect::route()` to refer to valid routes.
-- It will report the public methods of controllers, which have no routes pointing to them. In other words, `dead controllers` are detected.
+- Checks that routes refer to valid controller classes and methods.
+- Checks that controller methods have valid type-hints.
+- Scans `route()`, `redirect()->route()`, and `\Redirect::route()` for references to valid routes.
+- Reports public controller methods with no route pointing to them (dead controllers).
 
 <a name="compact"></a>
-
 ### `php artisan check:compact`
 
-
-- In php 7.3 if you "compact" a non-existent variable you will get an error, so this command checks the entire project for wrong `compact()` calls and reports to you which parameters should be removed.
+In PHP 7.3, `compact()` on a non-existent variable raises an error. This command scans the whole project for wrong `compact()` calls and reports which parameters to remove.
 
 <a name="blade_queries"></a>
 
 ### `php artisan check:blade_queries`
 
-- Blade files should not contain DB queries. We should move them back into controllers and pass variables.
-This command searches all the blade files for the `Eloquent models` and `DB` query builder and shows them if any.
+Blade files should not contain DB queries — move them back into controllers and pass variables. This command scans all Blade files for Eloquent models and the DB query builder and reports them.
 
 <a name="extract_blades"></a>
 ### `php artisan check:extract_blades`
 
-
-- If you want to extract a blade partial out and make it included like: `@include('myPartials.someFile')`
-
-You can use `{!! extractBlade('myPartials.someFile') !!}` in your blade files to indicate `start/end line` and the `path/name` of the partial you intend to be made.
+Extract a Blade partial and include it. Use `{!! extractBlade('myPartials.someFile') !!}` to mark the start/end lines and path/name of the partial.
 
 ```html
- <html>
-      
-      {!! extractBlade('myPartials.head') !!}
-          <head>...</head>
-      {!! extractBlade() !!}
+<html>
+    {!! extractBlade('myPartials.head') !!}
+        <head>...</head>
+    {!! extractBlade() !!}
 
-      
-      {!! extractBlade('myPartials.body') !!}
-          <body>...</body>
-      {!! extractBlade() !!}
-      
- </html>
+    {!! extractBlade('myPartials.body') !!}
+        <body>...</body>
+    {!! extractBlade() !!}
+</html>
 ```
 
-After you execute `php artisan check:extract_blades` it will become:
+After `php artisan check:extract_blades`:
 
 ```html
 <html>
@@ -700,50 +637,49 @@ After you execute `php artisan check:extract_blades` it will become:
     @include('myPartials.body')
 </html>
 ```
-Also, it will create:
+
+It also creates:
+
 - `resources/views/myPartials/head.blade.php`
 - `resources/views/myPartials/body.blade.php`
 
-And put the corresponding content in them.
-
-- It is also compatible with namespaced views in modular Laravel applications.
-So this syntax will work: `'MyMod::myPartials.body'`
+with the corresponding content. Namespaced views (modular apps) are supported too: `'MyMod::myPartials.body'`.
 
 <a name="action_comments"></a>
-### `php artisan check:action_comments {--file=SomeFile.php}`
+### `php artisan check:action_comments`
 
+```bash
+php artisan check:action_comments {--file=SomeFile.php}
+```
 
-- This adds annotations in the controller actions so that you know which route is pointing to the current controller action.
-- You can use the `--file=` option to narrow down the scanned files.
+Adds annotations in controller actions so you know which route points to the current action. Use `--file=` to narrow down the scanned files.
 
 <a name="views"></a>
 ### `php artisan check:views`
 
+- Scans your code for `view()` and `View::make()` and reports references to missing files.
+- Scans Blade files for `@include()` and `@extends()` and reports references to missing files.
+- Detects **unused variables** passed from a controller, e.g. `view('hello', [...])`.
 
-- It scans your code and finds the `view()` and `View::make()` and reports if they refer to the wrong files.
-- It scans your blade files for `@include()` and `@extends()` and reports if they refer to the wrong files.
+To detect unused variables, open the page in the browser, then check the log file:
 
-
-Also, it can detect `unused variables` which are passed into your view from the controller like this: `view('hello', [...]);`
-For that you must open up the page in the browser and then visit the log file to see a message like this:
 ```
-local.INFO: Laravel Microscope: The view file: welcome.index-1 at App\Http\Controllers\HomeController@index has some unused variables passed to it:   
+local.INFO: Laravel Microscope: The view file: welcome.index-1 at App\Http\Controllers\HomeController@index has some unused variables passed to it:
 local.INFO: array ('$var1' , '$var2');
 ```
 
-Remember some variables are passed into your view from a `view composer` and not the controller.
-Those variables are also taken into consideration when detecting unused variables.
+Variables passed via a view composer are also considered when detecting unused variables.
 
 <a name="enforce_imports"></a>
 ### `php artisan enforce:imports`
 
-This command refactors your code by importing fully qualified class namespaces at the top as `use` statements.
-You may use `--class=MyCls1,MyCls2` flag to limit the imported class names.
+Refactors your code by importing fully qualified class namespaces at the top as `use` statements. Use `--class=MyCls1,MyCls2` to limit which class names are imported.
 
 <a name="check_abort_if"></a>
 ### `php artisan check:abort_if`
 
-This command refactors your code from:
+Refactors:
+
 ```php
 <?php
 
@@ -752,83 +688,78 @@ if ($some === 'Condition') {
 }
 ```
 
-into this:
+into:
 
 ```php
 <?php
 
-abort_if(404, 'optional message.');
+abort_if($some === 'Condition', 404, 'optional message.');
 ```
 
 <a name="gates"></a>
 ### `php artisan check:gates`
 
-
-It checks the validity of all the gates you have defined, making sure that they refer to a valid class and method.
-
-It also checks for the policy definitions to be valid.
+Checks the validity of all gates, ensuring they refer to a valid class and method. Also checks policy definitions:
 
 ```php
 Gate::policy(User::class, 'UserPolicy@someMethod');
 Gate::define('someAbility', 'UserGate@someMethod');
 ```
 
-1 - It checks the `User` classpath to be valid.
-
-2 - It checks the `UserPolicy` classpath to be valid.
-
-3 - It checks the `someMethod` method to exist.
+1. Checks that the `User` classpath is valid.
+2. Checks that the `UserPolicy` classpath is valid.
+3. Checks that `someMethod` exists.
 
 <a name="dynamic_where"></a>
-
 ### `php artisan check:dynamic_where`
 
+Looks for "dynamic where" methods like `whereFamilyName('...')` and suggests `where('family_name', '...')`.
 
-- It looks for "dynamic where" methods like `whereFamilyName('...')` with `where('family_name', '...')`.
-
-<a name="enforce:query"></a>
-
+<a name="enforce_query"></a>
 ### `php artisan enforce:query`
 
-
-- It calls the static `query` method on your eloquent query chains so that IDEs can understand eloquent.
-
-- For example, converts: `User::where(...` to `User::query()->where(...`
+Calls the static `query` method on your Eloquent query chains so IDEs can understand Eloquent. For example, converts `User::where(...` into `User::query()->where(...`.
 
 <a name="dead_controllers"></a>
-
 ### `php artisan check:dead_controllers`
 
-
-- We can find the controllers that don't have any routes.
+Finds controllers with no routes pointing to them.
 
 <a name="generic_docblocks"></a>
+### `php artisan check:generic_docblocks`
 
-### `php artisan check:generic_docblocks {--folder=app/Models} {--file=SomeFile.php}`
+```bash
+php artisan check:generic_docblocks {--folder=app/Models} {--file=SomeFile.php}
+```
 
-
-- Removes Laravel's DocBlocks.
-- You can use `--folder=` or `--file=`, `--except-file`, `--except-folder` option to narrow down the scanned folders.
+Removes Laravel's default doc-blocks. Use `--folder=`, `--file=`, `--except-file`, or `--except-folder` to narrow down the scanned folders.
 
 <a name="helper_functions"></a>
+### `php artisan enforce:helper_functions`
 
-### `php artisan enforce:helper_functions {--folder=app/Models} {--file=SomeFile.php}`               
+```bash
+php artisan enforce:helper_functions {--folder=app/Models} {--file=SomeFile.php}
+```
 
-
-- Converting Laravel facade into helper functions.
-- You can use `--folder=`, `--file=`, `--except-file`, `--except-folder`  option to narrow down the scanned folders.
+Converts Laravel facade calls into helper functions. Use `--folder=`, `--file=`, `--except-file`, or `--except-folder` to narrow down the scanned folders.
 
 <a name="models"></a>
+### `php artisan list:models`
 
-### `php artisan list:models {--folder=app/Models}`
+```bash
+php artisan list:models {--folder=app/Models}
+```
 
-- It searches the project and lists the model classes.
-- You can use `--folder=` option to narrow down the scanned folders.
+Searches the project and lists the model classes. Use `--folder=` to narrow down the scanned folders.
 
-### `php artisan check:extra_fqcn {--folder=app/Models} --fix {--class=ClassRefsToBeFixed}`
+<a name="extra_fqcn"></a>
+### `php artisan check:extra_fqcn`
 
-- It searches for unnecessary FQCN that are already imported at the top.
-- You can use `--class=` option to only fix references to a certain class. 
+```bash
+php artisan check:extra_fqcn {--folder=app/Models} --fix {--class=ClassRefsToBeFixed}
+```
+
+Searches for unnecessary fully qualified class names (FQCN) that are already imported at the top. Use `--class=` to only fix references to a specific class.
 
 And more features will be added soon. ;)
 
@@ -841,35 +772,32 @@ And more features will be added soon. ;)
 <a name="license"></a>
 ## License
 
-The MIT License (MIT). Please see [License File](LICENSE.md) for more information.
-
+The MIT License (MIT). Please see the [License File](LICENSE.md) for more information.
 
 <a name="contributing"></a>
+## 🙋 Contributing
 
-### :raising_hand: Contributing
-If you find an issue or have a better way to do something, feel free to open an issue or a pull request.
-If you use laravel-microscope in your open source project, create a pull request to provide its URL as a sample application in the README.md file.
+If you find an issue or have a better way to do something, feel free to open an issue or a pull request. If you use laravel-microscope in your open-source project, create a pull request to provide its URL as a sample application in the README.md file.
 
 <a name="security"></a>
-### :exclamation: Security
+## ❗ Security
+
 If you discover any security-related issues, please email `imanghafoori1@gmail.com` instead of using the issue tracker.
 
 <a name="more-from-author"></a>
-## More from the author:
+## More From The Author
 
 ### Laravel HeyMan
 
-:gem: It allows us to write expressive code to authorize, validate, and authenticate.
+💎 It allows us to write expressive code to authorize, validate, and authenticate.
 
 - https://github.com/imanghafoori1/laravel-heyman
 
---------------
+---
 
-```
-A man will never fail unless he stops trying.
-
-Albert Einstein
-```
+> A man will never fail unless he stops trying.
+>
+> — Albert Einstein
 
 [ico-laravel]: https://img.shields.io/badge/Laravel-%E2%89%A5%205.6-ff2d20?style=flat-square&logo=laravel
 [ico-php]: https://img.shields.io/packagist/php-v/imanghafoori/laravel-microscope?color=%238892BF&style=flat-square&logo=php
@@ -887,12 +815,14 @@ Albert Einstein
 [link-author]: https://github.com/imanghafoori1
 [link-contributors]: ../../contributors
 
-
 <a name="contributors"></a>
 ## ❤️ Contributors
 
 This project exists thanks to all the people who contribute. [[Contributors](https://github.com/imanghafoori1/laravel-microscope/graphs/contributors)].
-<a href="https://github.com/imanghafoori1/laravel-microscope/graphs/contributors"><img src="https://opencollective.com/laravel-microscope/contributors.svg?width=890&button=false" /></a>
+
+<a href="https://github.com/imanghafoori1/laravel-microscope/graphs/contributors">
+    <img src="https://opencollective.com/laravel-microscope/contributors.svg?width=890&button=false" />
+</a>
 
 ## ⭐ Star History
 
