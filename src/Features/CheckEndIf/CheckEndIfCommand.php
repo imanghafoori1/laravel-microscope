@@ -31,8 +31,10 @@ class CheckEndIfCommand extends BaseCommand
      */
     public function handleCommand($iterator)
     {
-        CheckEndIfSyntax::$ask = ! $this->option('force-fix');
-        CheckEndIfSyntax::$nofix = $this->option('nofix');
+        CheckEndIfSyntax::setOptions(
+            ! $this->option('force-fix'),
+            (bool) $this->option('nofix'),
+        );
 
         $iterator->printAll([
             $iterator->forComposerLoadedFiles(),

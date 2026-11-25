@@ -17,9 +17,9 @@ class CheckEndIfSyntax implements Check
 
     public static $cacheKey = 'check_ruby_syntax';
 
-    public static bool $ask = true;
+    private static bool $ask = true;
 
-    public static bool $nofix = false;
+    private static bool $nofix = false;
 
     public static function performCheck(PhpFileDescriptor $file)
     {
@@ -66,5 +66,11 @@ class CheckEndIfSyntax implements Check
     public static function confirm(PhpFileDescriptor $file)
     {
         return 'Replacing endif in: '.Color::blue($file->relativePath());
+    }
+
+    public static function setOptions(bool $ask, bool $nofix)
+    {
+        self::$ask = $ask;
+        self::$nofix = $nofix;
     }
 }
