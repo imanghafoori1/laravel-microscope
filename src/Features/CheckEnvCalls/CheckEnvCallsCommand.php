@@ -10,7 +10,7 @@ use Imanghafoori\LaravelMicroscope\LaravelPaths\LaravelPaths;
 
 class CheckEnvCallsCommand extends BaseCommand
 {
-    protected $signature = 'check:bad_practices
+    protected $signature = 'check:config_cache
         {--f|file= : Pattern for file names to scan}
         {--d|folder= : Pattern for file names to scan}
         {--F|except-file= : Comma seperated patterns for file names to exclude}
@@ -33,8 +33,8 @@ class CheckEnvCallsCommand extends BaseCommand
     {
         $pathDTO = PathFilterDTO::makeFromOption($this);
 
-        $this->excludeConfigFiles($pathDTO);
-        $this->checkPaths(LaravelPaths::getMigrationsFiles($pathDTO));
+        self::excludeConfigFiles($pathDTO);
+        self::checkPaths(LaravelPaths::getMigrationsFiles($pathDTO));
 
         $iterator->printAll([
             $iterator->forComposerLoadedFiles(),
@@ -52,18 +52,18 @@ class CheckEnvCallsCommand extends BaseCommand
      * @param  \Generator|string[]|\Generator[]  $paths
      * @return void
      */
-    private function checkPaths($paths)
+    private static function checkPaths($paths)
     {
         foreach ($paths as $filePath) {
             if (is_string($filePath)) {
                 EnvCallsCheck::check(PhpFileDescriptor::make($filePath));
             } else {
-                $this->checkPaths($filePath);
+                self::checkPaths($filePath);
             }
         }
     }
 
-    private function excludeConfigFiles(PathFilterDTO $pathDTO)
+    private static function excludeConfigFiles(PathFilterDTO $pathDTO)
     {
         $configs = Paths::getAbsFilePaths(LaravelPaths::configDirs(), PathFilterDTO::make());
 

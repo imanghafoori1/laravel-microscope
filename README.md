@@ -31,7 +31,7 @@
     - [`check:early_returns`](#early_returns)
     - [`check:psr4`](#psr4)
     - [`check:imports`](#imports)
-    - [`check:bad_practices`](#bad_practices)
+    - [`check:config_cache`](#bad_practices)
     - [`check:routes`](#routes)
     - [`check:compact`](#compact)
     - [`check:blade_queries`](#blade_queries)
@@ -111,7 +111,7 @@ php artisan vendor:publish --provider="Imanghafoori\LaravelMicroscope\LaravelMic
 | 4 | `php artisan check:imports {-s\|--nofix}` |
 | 5 | `php artisan check:stringy_classes` |
 | 6 | `php artisan check:dd` |
-| 7 | `php artisan check:bad_practices` |
+| 7 | `php artisan check:config_cache` |
 | 8 | `php artisan check:compact` |
 | 9 | `php artisan check:blade_queries` |
 | 10 | `php artisan check:action_comments` |
@@ -585,13 +585,13 @@ php artisan check:imports {--file=} {--folder=} {--except-folder=} {--except-fil
 ```
 
 - Checks all imports (`use` statements) and reports invalid ones.
-- Auto-corrects references when there is no ambiguity around the class name.
+- Autocorrects references when there is no ambiguity around the class name.
 - Understands Laravel aliased classes, so `use Request;` is valid.
 
-<a name="bad_practices"></a>
-### `php artisan check:bad_practices`
+<a name="config_cache"></a>
+### `php artisan check:config_cache`
 
-Detects bad practices — e.g., `env()` calls outside config files.
+Detects bad practices — e.g., `env()` calls outside config files. This way all the call will start to return null value after you cache config files on production.
 
 <a name="routes"></a>
 ### `php artisan check:routes`

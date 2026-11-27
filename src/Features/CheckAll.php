@@ -27,7 +27,7 @@ class CheckAll extends Command
         $this->call('check:stringy_classes');
         $this->call('check:dd');
         $this->call('check:dead_controllers');
-        $this->call('check:bad_practices');
+        $this->call('check:config_cache');
 
         // turns on error logging.
         $errorPrinter->logErrors = true;
