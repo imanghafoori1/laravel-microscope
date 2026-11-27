@@ -18,7 +18,6 @@ trait CommandsRegistry
         Features\CheckClassyStrings\ClassifyStringsCommand::class,
         Features\CheckDD\CheckDDCommand::class,
         Features\CheckEarlyReturns\CheckEarlyReturnsCommand::class,
-        Features\CheckCompact::class,
         Features\CheckBladeQueries\CheckBladeQueriesCommand::class,
         Features\ActionComments\CheckActionCommentsCommand::class,
         Features\CheckEnvCalls\CheckEnvCallsCommand::class,

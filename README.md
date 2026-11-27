@@ -33,7 +33,6 @@
     - [`check:imports`](#imports)
     - [`check:config_cache`](#bad_practices)
     - [`check:routes`](#routes)
-    - [`check:compact`](#compact)
     - [`check:blade_queries`](#blade_queries)
     - [`check:extract_blades`](#extract_blades)
     - [`check:action_comments`](#action_comments)
@@ -112,7 +111,6 @@ php artisan vendor:publish --provider="Imanghafoori\LaravelMicroscope\LaravelMic
 | 5 | `php artisan check:stringy_classes` |
 | 6 | `php artisan check:dd` |
 | 7 | `php artisan check:config_cache` |
-| 8 | `php artisan check:compact` |
 | 9 | `php artisan check:blade_queries` |
 | 10 | `php artisan check:action_comments` |
 | 11 | `php artisan check:extract_blades` |
@@ -527,7 +525,7 @@ if ($cond1) {
     }
 }
 
-// we get merged into:
+// get merged into:
 
 if ($cond1 && $cond2) { 
     ...  
@@ -600,11 +598,6 @@ Detects bad practices — e.g., `env()` calls outside config files. This way all
 - Checks that controller methods have valid type-hints.
 - Scans `route()`, `redirect()->route()`, and `\Redirect::route()` for references to valid routes.
 - Reports public controller methods with no route pointing to them (dead controllers).
-
-<a name="compact"></a>
-### `php artisan check:compact`
-
-In PHP 7.3, `compact()` on a non-existent variable raises an error. This command scans the whole project for wrong `compact()` calls and reports which parameters to remove.
 
 <a name="blade_queries"></a>
 
