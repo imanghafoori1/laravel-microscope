@@ -95,7 +95,6 @@ class LaravelMicroscopeServiceProvider extends ServiceProvider
         $checkAll = Str::startsWith($command, 'check:all');
         ($checkAll || Str::startsWith($command, 'check:rout')) && app('router')->spyRouteConflict();
         Str::startsWith($command, 'check:actio') && app('router')->spyRouteConflict();
-        ($checkAll || Str::startsWith($command, 'check:gat')) && SpyGate::start();
     }
 
     private function loadConfig()
