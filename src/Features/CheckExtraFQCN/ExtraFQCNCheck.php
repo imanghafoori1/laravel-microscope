@@ -101,7 +101,7 @@ class ExtraFQCNCheck implements Check
 
     private static function restructureImports(array $imports): array
     {
-        return Loop::mapKey($imports, fn ($import, $key) => ['\\'.$import[0] => [$import[1], $key]]);
+        return Loop::mapKey($imports, static fn ($import, $key) => ['\\'.$import[0] => [$import[1], $key]]);
     }
 
     private static function className($class)

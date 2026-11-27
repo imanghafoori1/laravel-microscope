@@ -101,7 +101,7 @@ class ReportMessages
     private static function presentTypes(TypeStatistics $typesStats)
     {
         $results = $typesStats->iterate(
-            fn ($type, $count) => " | $count ".Color::blue($type)
+            static fn ($type, $count) => " | $count ".Color::blue($type)
         );
 
         return implode('', $results).' |';

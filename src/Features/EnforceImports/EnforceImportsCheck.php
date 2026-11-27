@@ -120,7 +120,7 @@ class EnforceImportsCheck implements Check
     {
         Loop::over(
             $replacedRefs,
-            fn ($line, $classRef) => self::$onError::handle($classRef, $file, $line)
+            static fn ($line, $classRef) => self::$onError::handle($classRef, $file, $line)
         );
     }
 

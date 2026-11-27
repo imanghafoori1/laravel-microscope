@@ -35,7 +35,7 @@ class SpyRouter extends Router
     {
         parent::updateGroupStack($attributes);
 
-        $start = fn ($name) => Str::startsWith($_SERVER['argv'][1] ?? '', $name);
+        $start = static fn ($name) => Str::startsWith($_SERVER['argv'][1] ?? '', $name);
         if (! $start('check:al') && ! $start('check:rout')) {
             return;
         }

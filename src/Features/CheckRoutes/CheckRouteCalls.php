@@ -56,7 +56,7 @@ class CheckRouteCalls implements Check
             return [$skippedRouteCallsNum, $calls];
         });
 
-        Loop::over($calls, fn ($call) => self::checkRouteExists($file, $call[0], $call[1]));
+        Loop::over($calls, static fn ($call) => self::checkRouteExists($file, $call[0], $call[1]));
         self::$checkedRouteCallsNum += count($calls);
         self::$skippedRouteCallsNum += $skippedRouteCallsNum;
     }

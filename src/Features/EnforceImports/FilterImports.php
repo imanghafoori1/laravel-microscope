@@ -48,7 +48,7 @@ class FilterImports
     {
         return Loop::mapKey(
             $imports,
-            fn ($import, $key) => [
+            static fn ($import, $key) => [
                 '\\'.$import[0] => [$import[1], $key],
             ]
         );

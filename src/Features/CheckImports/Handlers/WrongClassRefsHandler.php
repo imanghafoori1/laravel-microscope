@@ -12,7 +12,7 @@ class WrongClassRefsHandler
     {
         $printer = ErrorPrinter::singleton();
 
-        Loop::over($wrongClassRefs, fn ($classRef) => $printer->simplePendError(
+        Loop::over($wrongClassRefs, static fn ($classRef) => $printer->simplePendError(
             Color::gray($classRef['line'].'| ').trim($file->getLine($classRef['line']), PHP_EOL.' '),
             $file,
             $classRef['line'],

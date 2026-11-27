@@ -42,7 +42,7 @@ class CheckDD implements Check
                 continue;
             }
 
-            $getCall = fn ($functionName) => FunctionCall::isGlobalCall($functionName, $tokens, $i);
+            $getCall = static fn ($functionName) => FunctionCall::isGlobalCall($functionName, $tokens, $i);
 
             if (($index = $getCall('dd')) || ($index = $getCall('dump')) || ($index = $getCall('ddd'))) {
                 yield $index;

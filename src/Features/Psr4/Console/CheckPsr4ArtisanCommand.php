@@ -96,7 +96,7 @@ class CheckPsr4ArtisanCommand extends Command
         foreach ($classLists->getAllLists() as $composerPath => $classList) {
             foreach ($classList as $namespace => $entities) {
                 $type->namespaceFiles($namespace, count($entities));
-                Loop::over($entities, fn ($entity) => $type->increment($entity->getType()));
+                Loop::over($entities, static fn ($entity) => $type->increment($entity->getType()));
             }
         }
 
@@ -105,7 +105,7 @@ class CheckPsr4ArtisanCommand extends Command
 
     private function getPathFilter($folder)
     {
-        return fn ($absFilePath, $fileName) => strpos($absFilePath, $folder) !== false;
+        return static fn ($absFilePath, $fileName) => strpos($absFilePath, $folder) !== false;
     }
 
     private function getClassLists(Comp $composer): ClassLists

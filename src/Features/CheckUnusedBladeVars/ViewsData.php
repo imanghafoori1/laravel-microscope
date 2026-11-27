@@ -25,7 +25,7 @@ class ViewsData
     {
         return Loop::mapKey(
             $this->main->getData(),
-            fn ($val, $i) => ['$'.$i => null]
+            static fn ($val, $i) => ['$'.$i => null]
         );
     }
 

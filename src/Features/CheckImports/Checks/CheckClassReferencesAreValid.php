@@ -23,7 +23,7 @@ class CheckClassReferencesAreValid implements Check
     {
         loopStart:
 
-        $refFinder = fn () => ImportsAnalyzer::findClassRefs(
+        $refFinder = static fn () => ImportsAnalyzer::findClassRefs(
             $file->getTokens(),
             $file->getAbsolutePath(),
             self::$importsProvider::parse($file)
@@ -34,7 +34,7 @@ class CheckClassReferencesAreValid implements Check
             $hostNamespace,
             $extraImports,
             $docblockRefs,
-            $attributeReferences,
+            //$attributeReferences,
         ] = Cache::get($file->getMd5(), 'check_imports', $refFinder);
 
         $absFilePath = $file->getAbsolutePath();

@@ -92,7 +92,7 @@ class CheckStatsCommand extends Command
 
         Loop::deepOver($classLists->getAllLists(), function ($entities, $namespace) use ($type) {
             $type->namespaceFiles($namespace, count($entities));
-            Loop::over($entities, fn ($entity) => $type->increment($entity->getType()));
+            Loop::over($entities, static fn ($entity) => $type->increment($entity->getType()));
         });
 
         return $type;

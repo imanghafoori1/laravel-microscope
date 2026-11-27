@@ -14,10 +14,10 @@ class BeforeRefFix
     public static function getCallback($forceRefFix)
     {
         if ($forceRefFix) {
-            return fn () => true;
+            return static fn () => true;
         }
 
-        return function (PhpFileDescriptor $file, $lineIndex, $lineContent) {
+        return static function (PhpFileDescriptor $file, $lineIndex, $lineContent) {
             Console::getInstance()->writeln(
                 ErrorPrinter::getLink($file->getAbsolutePath(), $lineIndex)
             );

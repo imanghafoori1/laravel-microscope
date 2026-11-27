@@ -55,11 +55,11 @@ class CheckAliasesCommand extends BaseCommand
     {
         $aliases = AliasLoader::getInstance()->getAliases();
 
-        $aliasKeys = array_map(fn ($alias) => '\\'.$alias, array_keys($aliases));
+        $aliasKeys = array_map(static fn ($alias) => '\\'.$alias, array_keys($aliases));
 
         EnforceImportsCheck::$onError = null;
 
-        $mutator = fn ($class) => ltrim($aliases[$class] ?? $class, '\\');
+        $mutator = static fn ($class) => ltrim($aliases[$class] ?? $class, '\\');
 
         EnforceImportsCheck::setOptions(false, $aliasKeys, $mutator);
     }

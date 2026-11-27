@@ -25,8 +25,8 @@ class CheckView implements Check
 
         Loop::mapIf(
             $views,
-            fn ($view) => ! View::exists($view[1]),
-            fn ($view) => CheckViewHandler::handle($file, $view[0], $view[1])
+            static fn ($view) => ! View::exists($view[1]),
+            static fn ($view) => CheckViewHandler::handle($file, $view[0], $view[1])
         );
         $skippedCount = count($skipped);
         $viewsCount = count($views);

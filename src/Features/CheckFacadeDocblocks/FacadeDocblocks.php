@@ -50,7 +50,7 @@ class FacadeDocblocks
     {
         $methods = Loop::filter(
             self::findPublicMethods($accessor),
-            fn ($method) => self::isNeed($fqcn, $method)
+            static fn ($method) => self::isNeed($fqcn, $method)
         );
 
         if ($methods === []) {
@@ -70,7 +70,7 @@ class FacadeDocblocks
 
     protected static function getAccessor($class)
     {
-        $cb = (fn ($class) => $class::getFacadeAccessor())->bindTo(null, $class);
+        $cb = (static fn ($class) => $class::getFacadeAccessor())->bindTo(null, $class);
 
         $accessor = $cb($class);
 

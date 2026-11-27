@@ -55,6 +55,6 @@ class CheckClassAtMethod implements Check
     #[Pure]
     private static function contains($haystack, $needles)
     {
-        return Loop::any($needles, fn ($needle) => mb_strpos($haystack, $needle) !== false);
+        return Loop::any($needles, static fn ($needle) => mb_strpos($haystack, $needle) !== false);
     }
 }

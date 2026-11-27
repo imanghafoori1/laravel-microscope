@@ -28,6 +28,6 @@ class SubclassFinder
 
     protected function getPathFilter($folder)
     {
-        return fn ($absFilePath, $fileName) => strpos(str_replace(BasePath::$path, '', $absFilePath), $folder);
+        return static fn ($absFilePath, $fileName) => strpos(str_replace(BasePath::$path, '', $absFilePath), $folder);
     }
 }

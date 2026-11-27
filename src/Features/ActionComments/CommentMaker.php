@@ -62,7 +62,7 @@ class CommentMaker
     {
         $middlewares = $route->gatherMiddleware();
 
-        Loop::map($middlewares, fn ($val) => ! is_string($val) ? 'Closure' : $val);
+        Loop::map($middlewares, static fn ($val) => ! is_string($val) ? 'Closure' : $val);
 
         return $middlewares;
     }
