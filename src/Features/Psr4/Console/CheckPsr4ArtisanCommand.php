@@ -29,7 +29,7 @@ class CheckPsr4ArtisanCommand extends Command
         $this->line('');
         $this->info('Started checking PSR-4 namespaces...');
         $time = microtime(true);
-        $printer = ErrorPrinter::singleton($this->output);
+        $printer = ErrorPrinter::singleton();
 
         $composer = ComposerJson::make();
         start:
