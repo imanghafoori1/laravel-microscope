@@ -69,7 +69,7 @@ class CurlyBracesCheck implements Check
             $t = $t - 2;
         }
 
-        if (! in_array($tokens[$t - 2][0], [T_PUBLIC, T_PROTECTED, T_PRIVATE])) {
+        if (! in_array($tokens[$t - 2][0], [T_PUBLIC, T_PROTECTED, T_PRIVATE], true)) {
             array_splice($tokens, $t, 0, [[T_WHITESPACE, ' ']]);
             array_splice($tokens, $t, 0, [[T_PUBLIC, 'public']]);
             $i++;
@@ -80,8 +80,8 @@ class CurlyBracesCheck implements Check
         return [$tokens, $i];
     }
 
-    private static function isGoingInsideClass($level, $token, $previousToken): bool
+    private static function isGoingInsideClass($level, $tokenType, $previousToken): bool
     {
-        return $level === 0 && in_array($token, [T_CLASS, T_TRAIT, T_INTERFACE]) && $previousToken !== T_DOUBLE_COLON;
+        return $level === 0 && in_array($tokenType, [T_CLASS, T_TRAIT, T_INTERFACE], true) && $previousToken !== T_DOUBLE_COLON;
     }
 }
