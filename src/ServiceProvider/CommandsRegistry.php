@@ -24,7 +24,6 @@ trait CommandsRegistry
         Features\ExtractsBladePartials\CheckExtractBladeIncludesCommand::class,
         Features\CheckDeadControllers\CheckDeadControllersCommand::class,
         Features\CheckGenericDocBlocks\CheckGenericDocBlocksCommand::class,
-        Features\CheckPsr12\CheckPsr12Command::class,
         Features\CheckEndIf\CheckEndIfCommand::class,
         Features\SearchReplace\Commands\EnforceQuery::class,
         Features\SearchReplace\Commands\EnforceHelpers::class,
