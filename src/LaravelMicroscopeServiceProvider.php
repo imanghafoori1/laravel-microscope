@@ -8,6 +8,8 @@ use Illuminate\Support\ServiceProvider;
 use ImanGhafoori\ComposerJson\ComposerJson as Composer;
 use Imanghafoori\LaravelMicroscope\ErrorReporters\ErrorPrinter;
 use Imanghafoori\LaravelMicroscope\Features\CheckGates\SpyGate;
+use Imanghafoori\LaravelMicroscope\Features\CheckRoutes\CheckRouteCalls;
+use Imanghafoori\LaravelMicroscope\Features\CheckRoutes\CheckRoutesCommand;
 use Imanghafoori\LaravelMicroscope\Features\CheckUnusedBladeVars\UnusedVarsInstaller;
 use Imanghafoori\LaravelMicroscope\Features\SearchReplace\CachedFiles;
 use Imanghafoori\LaravelMicroscope\Foundations\Analyzers\ComposerJson;
@@ -34,13 +36,15 @@ class LaravelMicroscopeServiceProvider extends ServiceProvider
             return;
         }
 
+        CheckRouteCalls::$router = app('router')->getRoutes();
+        CheckRoutesCommand::$cachedRoutePath = $this->app->getCachedRoutesPath();
         UnusedVarsInstaller::spyView();
 
         $this->addCacheStore();
 
         $this->loadViewsFrom(__DIR__.'/../templates', 'microscope_package');
 
-        Event::listen('microscope.start.command', function () {
+        Event::listen('microscope.start.command', static function () {
             ! defined('microscope_start') && define('microscope_start', microtime(true));
         });
 

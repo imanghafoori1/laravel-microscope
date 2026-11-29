@@ -10,14 +10,15 @@ use Imanghafoori\TokenAnalyzer\FunctionCall;
 
 class CheckRouteCalls implements Check
 {
-    public static $checkedRouteCallsNum = 0;
-
-    public static $skippedRouteCallsNum = 0;
+    /**
+     * @var \Illuminate\Routing\RouteCollectionInterface
+     */
+    public static $router;
 
     public static function check(PhpFileDescriptor $file)
     {
         // we skip the very first tokens: '<?php '
-        [$skippedRouteCallsNum, $calls] = Cache::get($file->getMd5(), 'check_route_calls', function () use ($file) {
+        [$skippedRouteCallsNum, $calls] = Cache::get($file->getMd5(), 'check_route_calls', static function () use ($file) {
             $calls = [];
             $i = 4;
             // we skip the very end of the file.
@@ -57,13 +58,13 @@ class CheckRouteCalls implements Check
         });
 
         Loop::over($calls, static fn ($call) => self::checkRouteExists($file, $call[0], $call[1]));
-        self::$checkedRouteCallsNum += count($calls);
-        self::$skippedRouteCallsNum += $skippedRouteCallsNum;
+        RouteStats::$checkedRouteCallsNum += count($calls);
+        RouteStats::$skippedRouteCallsNum += $skippedRouteCallsNum;
     }
 
     public static function checkRouteExists($file, $lineNumber, $routeName)
     {
-        $matchedRoute = app('router')->getRoutes()->getByName(
+        $matchedRoute = (self::$router)->getByName(
             trim($routeName, '\'\"')
         );
         is_null($matchedRoute) && WrongRouteCallHandler::printError($file, $lineNumber, $routeName);

@@ -3,19 +3,11 @@
 namespace Imanghafoori\LaravelMicroscope\Features\CheckRoutes;
 
 use ErrorException;
-use Exception;
-use Illuminate\Routing\Router;
-use Illuminate\Support\Str;
-use Imanghafoori\LaravelMicroscope\Features\ActionComments\ActionsComments;
 use Imanghafoori\LaravelMicroscope\Features\CheckImports\Cache;
 use Imanghafoori\LaravelMicroscope\Foundations\BaseCommand;
 
 class CheckRoutesCommand extends BaseCommand
 {
-    public static $checkedRoutesNum = 0;
-
-    public static $skippedRoutesNum = 0;
-
     protected $signature = 'check:routes
     {--f|file=}
     {--d|folder=}
@@ -30,93 +22,38 @@ class CheckRoutesCommand extends BaseCommand
     public $checks = [CheckRouteCalls::class];
 
     /**
+     * @var string
+     */
+    public static $cachedRoutePath = '';
+
+    /**
      * @param  \Imanghafoori\LaravelMicroscope\Foundations\Iterator  $iterator
      * @return void
      */
     public function handleCommand($iterator)
     {
         Cache::loadToMemory('check_route_calls');
-        $this->delete(app()->getCachedRoutesPath());
-        $routes = app(Router::class)->getRoutes()->getRoutes();
-
-        $this->checkRouteDefinitions($routes);
+        self::delete();
+        RouteDefinitionChecker::check(CheckRouteCalls::$router->getRoutes());
         // checks calls like this: route('admin.user')
-        $this->getOutput()->writeln($this->getRouteDefinitionStatistics());
+        $this->getOutput()->writeln(RouteStats::getRouteDefinitionStatistics());
 
-        $this->info('Checking route names exists...');
         $iterator->printAll([
             $iterator->forComposerLoadedFiles(),
             $iterator->forBladeFiles(),
         ]);
         $iterator->printAll([
-            PHP_EOL.$this->getStatisticsMsg(),
+            PHP_EOL.RouteStats::getStatisticsMsg(),
         ]);
         Cache::writeCacheContent();
     }
 
-    private function getRouteId($route)
-    {
-        if ($routeName = $route->getName()) {
-            $msg = "name: '$routeName'";
-        } else {
-            $msg = 'url: "'.$route->uri().'"';
-        }
-
-        return $msg;
-    }
-
-    private function checkRouteDefinitions($routes)
-    {
-        foreach ($routes as $route) {
-            if (! is_string($ctrl = $route->getAction()['uses'])) {
-                self::$skippedRoutesNum++;
-                continue;
-            }
-
-            self::$checkedRoutesNum++;
-            [$ctrlClass, $method] = Str::parseCallback($ctrl, '__invoke');
-
-            try {
-                $ctrlObj = app()->make($ctrlClass);
-            } catch (Exception $e) {
-                // Starts with: "SQLSTATE"
-                if (strpos($e->getMessage(), 'SQLSTATE') === 0) {
-                    //dump($ctrlClass.'  -  '.$e->getMessage());
-                    continue;
-                }
-
-                $msg1 = $this->getRouteId($route);
-                $msg2 = 'The controller can not be resolved: ('.$msg1.')';
-                [$path, $line] = ActionsComments::getCallsiteInfo($route->methods()[0], $route);
-                WrongRouteCallHandler::route($ctrlClass, $msg2, '', $path, $line);
-
-                continue;
-            }
-
-            if (! method_exists($ctrlObj, $method)) {
-                $msg2 = 'Absent method for route'.' '.$this->getRouteId($route);
-                [$path, $line] = ActionsComments::getCallsiteInfo($route->methods()[0], $route);
-                WrongRouteCallHandler::route($ctrl, $msg2, '', $path, $line);
-            }
-        }
-    }
-
-    private function getStatisticsMsg()
-    {
-        return ' - '.CheckRouteCalls::$checkedRouteCallsNum.' route(...) calls were checked. ('.CheckRouteCalls::$skippedRouteCallsNum.' skipped)';
-    }
-
-    private function getRouteDefinitionStatistics()
-    {
-        return ' - '.CheckRoutesCommand::$checkedRoutesNum.' Route:: definitions were checked. ('.CheckRoutesCommand::$skippedRoutesNum.' skipped)';
-    }
-
     /**
-     * @param  $path
      * @return void
      */
-    public function delete($path)
+    private static function delete()
     {
+        $path = self::$cachedRoutePath;
         try {
             if (@unlink($path)) {
                 clearstatcache(false, $path);
