@@ -64,7 +64,7 @@ class CheckRouteCalls implements Check
 
     public static function checkRouteExists($file, $lineNumber, $routeName)
     {
-        $matchedRoute = (self::$router)->getByName(
+        $matchedRoute = self::$router->getByName(
             trim($routeName, '\'\"')
         );
         is_null($matchedRoute) && WrongRouteCallHandler::printError($file, $lineNumber, $routeName);

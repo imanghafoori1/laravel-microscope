@@ -4,7 +4,6 @@ namespace Imanghafoori\LaravelMicroscope\Features\CheckRoutes;
 
 class RouteStats
 {
-
     public static $checkedRoutesNum = 0;
 
     public static $skippedRoutesNum = 0;

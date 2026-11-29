@@ -7,7 +7,6 @@ use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use ImanGhafoori\ComposerJson\ComposerJson as Composer;
 use Imanghafoori\LaravelMicroscope\ErrorReporters\ErrorPrinter;
-use Imanghafoori\LaravelMicroscope\Features\CheckGates\SpyGate;
 use Imanghafoori\LaravelMicroscope\Features\CheckRoutes\CheckRouteCalls;
 use Imanghafoori\LaravelMicroscope\Features\CheckRoutes\CheckRoutesCommand;
 use Imanghafoori\LaravelMicroscope\Features\CheckUnusedBladeVars\UnusedVarsInstaller;
