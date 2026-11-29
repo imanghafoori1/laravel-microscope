@@ -221,9 +221,9 @@ return [
 ],
 ```
 
-_Note_ If you do not mention the `'replace'` key, it only searches and reports them to you.
+> If you do not provide a `replace` key, the command only searches and reports the cases it finds.
 
-:two: Ok, now let's say you want to remove the "todo:" word from your comments:
+**Example 2:** remove the word `todo:` from comments.
 
 ```php
  'remove_todo_comments' => [
@@ -423,7 +423,7 @@ new      dd('I am a class');  // here "dd" is the name of a class.
    
 ```
 
-But will detect and remove real global `dd()` calls with whatever parameters they have received.
+But it will match and remove real global calls, even when spread over lines:
 
 ```
 dd(                // <=== will be detected, even if the pattern above is written all in one line.
@@ -431,14 +431,14 @@ dd(                // <=== will be detected, even if the pattern above is writte
         ->user()->id   
 );
     
-    
 \dd(1);
 dd(1);
 dump(1);
     
 ```
-<a name="repeating-patterns" ></a>
-:eight: **Repeating patterns:**
+
+<a name="repeating-patterns"></a>
+#### 8️⃣ Repeating Patterns
 
 Refactor:
 
